@@ -35,4 +35,10 @@ declare module 'culori' {
     color: { mode: string; [key: string]: unknown },
     mode?: string
   ): { mode: string; [key: string]: unknown }
+
+  /** 色の並びを、指定した色空間で補間する関数を返す（t は 0–1。返る色はその色空間のもの） */
+  export function interpolate(
+    colors: (string | OklchColor | RgbColor)[],
+    mode?: string
+  ): (t: number) => OklchColor
 }

@@ -8,6 +8,7 @@
 | **フロントのコードルール** | [front/code-rules.md](./front/code-rules.md) |
 | **作業ログ** | [worklog/](./worklog/) |
 | **学習・調査メモ** | [studylog/](./studylog/) |
+| **撮影専用ページ**（動画の素材を、場面の指定から撮る） | [capture.md](./capture.md) |
 | プロジェクト概要・開発方法 | リポジトリルートの [README.md](../README.md) |
 | AI 向け参照一覧 | リポジトリルートの [AGENTS.md](../AGENTS.md) |
 
