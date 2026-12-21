@@ -2,15 +2,15 @@
  * 撮影専用ページの 3D ガマット。場面の指定から three.js の場面を組み立て、時刻 t の絵を描く。
  *
  * 画面の 3D ガマット（features/gamut-3d/GamutScene.vue）と同じ見た目にするため、
- * 色域の枠・点の大きさ・描画の設定（TresCanvas の初期値）をそろえている。
+ * 色域の枠・点の大きさ・描画の設定をそろえている。
  * 実時間では動かない: 同じ指定と同じ t なら、いつ描いても同じ絵になる。
  */
 import {
-  ACESFilmicToneMapping,
   Color,
   InstancedMesh,
   Matrix4,
   MeshBasicMaterial,
+  NoToneMapping,
   PerspectiveCamera,
   Scene,
   SphereGeometry,
@@ -127,13 +127,14 @@ function placeCamera(camera: PerspectiveCamera, cam: ResolvedCamera): void {
 export async function createGamutStage(spec: CaptureScene, canvas: HTMLCanvasElement): Promise<GamutStage> {
   const [width, height] = spec.size ?? [1920, 1080]
 
-  // TresCanvas の初期値と同じ設定（アンチエイリアスあり・ACES のトーンマッピング・sRGB 出力）
+  // 画面の 3D ガマット（GamutScene.vue の TresCanvas）と同じ設定（アンチエイリアスあり・トーンマッピングなし・sRGB 出力）。
+  // トーンマッピングを切るのは、点の色を元の色のまま出すため
   const renderer = new WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true })
   renderer.setPixelRatio(1)
   renderer.setSize(width, height, false)
   canvas.style.width = `${width}px`
   canvas.style.height = `${height}px`
-  renderer.toneMapping = ACESFilmicToneMapping
+  renderer.toneMapping = NoToneMapping
   renderer.outputColorSpace = SRGBColorSpace
   renderer.setClearColor(new Color(spec.background ?? '#a0a0a0'), 1)
 

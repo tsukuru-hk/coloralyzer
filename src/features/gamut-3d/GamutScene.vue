@@ -29,7 +29,13 @@
         @toggle="toggleIsoHue"
       />
     </template>
-    <TresCanvas v-if="isMounted" :clear-color="'#a0a0a0'" :preserve-drawing-buffer="true">
+    <!-- トーンマッピングは切る（TresCanvas の初期値は ACES で、点の色が元の色からずれるため）。撮影専用ページ（src/capture/gamutStage.ts）も同じ設定 -->
+    <TresCanvas
+      v-if="isMounted"
+      :clear-color="'#a0a0a0'"
+      :preserve-drawing-buffer="true"
+      :tone-mapping="NoToneMapping"
+    >
       <TresPerspectiveCamera :position="initialCameraPosition" :fov="20" />
       <OrbitControls
         ref="controlsRef"
@@ -62,6 +68,7 @@ import { ref, shallowRef, computed, onMounted, onBeforeUnmount, watch } from 'vu
 import type { WireframeGamut } from '@/domain/colorSpace'
 import { TresCanvas } from '@tresjs/core'
 import { OrbitControls } from '@tresjs/cientos'
+import { NoToneMapping } from 'three'
 import type { Camera, Group, Vector3 } from 'three'
 import type { GamutPointCloudData } from '@/types/analysis'
 import type { GamutMode } from './composables/useGamutBrush'
